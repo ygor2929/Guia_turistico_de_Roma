@@ -1,0 +1,756 @@
+/* --- Configurações Globais do Corpo da Página --- */
+body {
+  /* Define a família de fontes principal e fontes de fallback (alternativas) */
+  font-family: "Playwrite HU", cursive, Arial, Helvetica, sans-serif;
+  
+  /* Ajusta automaticamente o tamanho óptico da fonte */
+  font-optical-sizing: auto;
+  
+  /* 'weight' aqui parece ser um placeholder, deveria ser um valor (ex: 400) ou variável */
+  /* Assumindo que o peso da fonte será herdado ou definido em outro lugar */
+  font-weight: weight; /* CUIDADO: "weight" não é um valor válido, use um número (ex: 400) ou "normal", "bold" */
+  
+  /* Define o estilo da fonte como normal (não itálico) */
+  font-style: normal;
+  
+  /* Cria um fundo com gradiente linear horizontal */
+  /* O gradiente usa as cores da bandeira da Itália (verde, branco, vermelho) */
+  background: linear-gradient( to right, #009246,#009246,#009246,#b5b7b5,#b5b7b5, #b5b7b5,#b5b7b5, #ce2b37,#ce2b37,#ce2b37);
+}
+
+/* --- Estilização do Cabeçalho Principal --- */
+.guia-header {
+  /* O cabeçalho ocupa 90% da largura da tela */
+  width: 90%;
+  
+  /* ...mas ele não passa de 900 pixels de largura */
+  max-width: 900px;
+  
+  /* As margens "0 auto" centralizam o cabeçalho horizontalmente na página */
+  margin: 0 auto;
+  
+  /* Alinha todo o texto dentro do cabeçalho ao centro */
+  text-align: center;
+  
+  /* Adiciona 20 pixels de espaçamento interno (preenchimento) */
+  padding: 20px;
+  
+  /* Define o fundo como transparente */
+  background-color: transparent;
+  
+  /* Arredonda as bordas do cabeçalho em 20 pixels */
+  border-radius: 20px;
+}
+
+/* --- Classes Utilitárias de Cor --- */
+/* (Classes simples para aplicar cores de texto rapidamente) */
+.verde {
+  color: #009246; /* Cor verde */
+}
+
+.branco {
+  /* Esta cor (#aaacaa) é na verdade um cinza claro, não branco puro */
+  color: #ffffff; /* Cor cinza claro */
+}
+
+.branco2{
+ color: #bbbbbb ;   
+}
+
+.vermelho {
+  color: #ce2b37; /* Cor vermelha */
+}
+
+.preto{
+  color: #111;
+}
+
+/* --- Estilos do Contêiner do Carrossel --- */
+.carrosel-wrapper {
+  /* Largura máxima que o carrossel pode ter */
+  max-width: 600px;
+  
+  /* A altura se ajusta automaticamente ao conteúdo (imagens) */
+  height: auto;
+  
+  /* Esconde qualquer conteúdo (outros slides) que transborde a área do wrapper */
+  /* Isso é essencial para o funcionamento do carrossel */
+  overflow: hidden;
+  
+  /* Adiciona 20px de margem em cima/embaixo e centraliza horizontalmente */
+  margin: 20px auto;
+  
+  /* Arredonda as bordas do carrossel */
+  border-radius: 10px;
+  
+  /* Adiciona uma sombra sutil */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  
+  /* Define este elemento como o "pai" para posicionamento absoluto */
+  /* (Os botões e "dots" usarão position: absolute em relação a ele) */
+  position: relative;
+}
+
+/* --- Estilos do Contêiner dos Slides (Imagens) --- */
+.carrosel-slides {
+  /* Coloca todas as imagens em uma única linha horizontal */
+  display: flex;
+  
+  /* Adiciona uma animação suave (0.5s) quando a propriedade 'transform' mudar */
+  /* (O JavaScript mudará 'transform: translateX()' para deslizar os slides) */
+  transition: transform 0.5s ease-in-out;
+}
+
+/* --- Estilos das Imagens do Carrossel --- */
+.carrosel-slides img {
+  /* Cada imagem ocupa 100% da largura do .carrosel-wrapper */
+  width: 100%;
+  
+  /* A altura se ajusta para manter a proporção */
+  height: auto;
+  
+  /* Impede que as imagens encolham (importante para o layout flex) */
+  flex-shrink: 0;
+}
+
+/* --- Botões do Carrossel (Prev/Next) --- */
+.carousel-btn {
+  /* Posiciona os botões de forma absoluta em relação ao .carrosel-wrapper */
+  position: absolute;
+  
+  /* Coloca os botões a 50% da altura do topo */
+  top: 50%;
+  
+  /* O truque para centralizar verticalmente: move o botão 50% da SUA PRÓPRIA altura para cima */
+  transform: translateY(-50%);
+  
+  /* Estilos visuais: fundo semi-transparente, cor do ícone, sem borda */
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  
+  /* Estilos visuais: tamanho da fonte, espaçamento interno, cursor */
+  font-size: 20px;
+  padding: 8px 12px;
+  cursor: pointer;
+  
+  /* Garante que os botões fiquem *sobre* as imagens */
+  z-index: 10;
+  
+  /* Deixa os botões redondos */
+  border-radius: 50%;
+}
+
+/* Posiciona o botão "Anterior" na esquerda */
+.prev-btn {
+  left: 10px;
+}
+
+/* Posiciona o botão "Próximo" na direita */
+.next-btn {
+  right: 10px;
+}
+
+/* Escurece o botão ao passar o mouse */
+.carousel-btn:hover {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+/* --- "Dots" de Navegação do Carrossel (Bolinhas) --- */
+.carousel-dots {
+  /* Posicionamento absoluto em relação ao .carrosel-wrapper */
+  position: absolute;
+  
+  /* Posiciona 15px acima da borda inferior */
+  bottom: 15px;
+  
+  /* Coloca a 50% da largura a partir da esquerda */
+  left: 50%;
+  
+  /* O truque para centralizar horizontalmente: move 50% da SUA PRÓPRIA largura para a esquerda */
+  transform: translateX(-50%);
+  
+  /* Alinha as bolinhas em linha */
+  display: flex;
+  
+  /* Adiciona 10px de espaço entre cada bolinha */
+  gap: 10px;
+  
+  /* Garante que fiquem sobre a imagem */
+  z-index: 10;
+}
+
+/* --- Estilo de cada "Dot" (Bolinha) --- */
+.dot {
+  /* Tamanho da bolinha */
+  width: 12px;
+  height: 12px;
+  
+  /* Deixa 100% redondo */
+  border-radius: 50%;
+  
+  /* Cor de fundo da bolinha inativa (semi-transparente) */
+  background-color: rgba(255, 255, 255, 0.5);
+  
+  /* Borda sutil */
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  
+  /* Indica que é clicável */
+  cursor: pointer;
+  
+  /* Animação suave da cor de fundo */
+  transition: background-color 0.3s ease;
+}
+
+/* Clareia a bolinha ao passar o mouse */
+.dot:hover {
+  background-color: rgba(255, 255, 255, 0.8);
+}
+
+/* Estilo da bolinha ATIVA (slide atual) */
+.dot.active {
+  background-color: #ffffff; /* Cor branca sólida */
+}
+
+/* --- Estilos da Seção de Categorias (Cards) --- */
+.categoria-container {
+  /* Alinha os cards em linha */
+  display: flex;
+  
+  /* Distribui os cards com espaço igual ao redor deles */
+  justify-content: space-around;
+  
+  /* Faz com que todos os cards na mesma linha tenham a mesma altura (esticando-os) */
+  align-items: stretch;
+  
+  /* Permite que os cards "quebrem" para a linha de baixo se não houver espaço */
+  flex-wrap: wrap;
+  
+  /* Margem no topo */
+  margin-top: 30px;
+  
+  /* Espaço de 15px entre os cards */
+  gap: 15px;
+}
+
+
+/* (Card individual de categoria) */
+.card-categoria {
+  /* Layout */
+  /* Cada card tenta ter 30% da largura do .categoria-container */
+  width: 30%;
+  
+  /* Mas o card nunca será menor que 170px de largura */
+  min-width: 170px;
+  
+  /* Remove o sublinhado, caso o card seja um link (tag <a>) */
+  text-decoration: none;
+  
+  /* Bordas arredondadas */
+  border-radius: 15px;
+  
+  /* Estrutura interna */
+  /* Organiza o conteúdo (imagem, título, p) em coluna */
+  display: flex;
+  flex-direction: column;
+  
+  /* Alinha o conteúdo (ex: o parágrafo "link") para o final */
+  justify-content: space-between;
+  
+  /* Importante para a borda da imagem: esconde o que vazar das bordas arredondadas */
+  overflow: hidden;
+
+  /* --- EFEITO ITALIANO DE VIDRO FOSCO --- */
+  
+  /* 1. Fundo sutil com cores da bandeira */
+  /* Um gradiente diagonal com cores da bandeira muito transparentes */
+  background: linear-gradient(
+    to bottom right,
+    rgba(0, 146, 71, 0.329), /* Verde sutil */
+    rgba(241, 242, 241, 0.356), /* Branco sutil */
+    rgba(206, 43, 54, 0.466) /* Vermelho sutil */
+  );
+  
+  /* 2. O efeito de vidro fosco (só funciona em navegadores modernos) */
+  /* Borra o que está *atrás* do card (neste caso, o gradiente do body) */
+  backdrop-filter: blur(10px);
+  
+  /* 3. Borda e Sombra */
+  /* Borda branca semi-transparente para realçar o "vidro" */
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  
+  /* Sombra suave */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  
+  /* 4. Animação */
+  /* Transição suave para todas as propriedades que mudarem (ex: no :hover) */
+  transition: all 0.3s ease-in-out;
+}
+
+/* Efeito ao passar o mouse sobre o card */
+.card-categoria:hover {
+  /* Aumenta levemente o tamanho do card (efeito de "zoom" ou "elevação") */
+  transform: scale(1.03);
+  
+  /* Intensifica as cores do gradiente de fundo */
+  background: linear-gradient(
+    to bottom right,
+    rgba(0, 146, 70, 0.15),
+    rgba(241, 242, 241, 0.15),
+    rgba(206, 43, 55, 0.15)
+  );
+  
+  /* Aumenta a sombra para realçar o efeito de elevação */
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* --- ESTILOS DO CONTEÚDO (TÍTULO, TEXTO, IMAGEM) --- */
+/* (Estilos para os elementos *dentro* do .card-categoria) */
+
+.card-categoria h3 {
+  margin-top: 15px;
+  margin-bottom: 10px;
+  font-size: 1.1em; /* Tamanho da fonte */
+  font-weight: bold; /* Fonte em negrito */
+  color: #333; /* Cor do texto (cinza escuro) */
+  /* Sombra de texto sutil para dar legibilidade sobre o fundo de vidro */
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.4);
+}
+
+.card-categoria p.link {
+  font-size: 0.9em;
+  font-weight: 500; /* Peso da fonte (médio) */
+  color: #111; /* Cor do texto (quase preto) */
+  margin: 0 0 15px 0; /* Margem apenas embaixo */
+}
+
+.card-categoria img {
+  width: 100%; /* Imagem ocupa toda a largura do card */
+  height: 152px; /* Altura fixa para a imagem */
+  
+  /* Garante que a imagem cubra o espaço de 152px sem distorcer */
+  /* A imagem pode ser cortada para caber */
+  object-fit: cover;
+  
+}
+
+/* --- Estilos para a Página de Pontos Turísticos (pontos.html) --- */
+
+/* Contêiner principal da página de pontos */
+.container-pontos {
+  /* Organiza os cards de pontos em uma coluna vertical */
+  display: flex;
+  flex-direction: column;
+  
+  /* Espaço de 30px entre cada card */
+  gap: 30px;
+  
+  margin-top: 30px;
+  width: 100%;
+}
+
+/* Card individual de ponto turístico */
+.ponto-card {
+  /* Ocupa 100% da largura do .container-pontos */
+  width: 100%;
+  
+  border-radius: 15px; /* Bordas arredondadas */
+  
+  /* Esconde o que vazar das bordas (ex: a imagem) */
+  overflow: hidden;
+  
+  /* --- REAPROVEITANDO O EFEITO DE VIDRO --- */
+  background: linear-gradient(
+    to bottom right,
+    rgba(0, 146, 70, 0.1),
+    rgba(241, 242, 241, 0.1),
+    rgba(206, 43, 55, 0.1)
+  );
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  
+  /* Organização interna: empilha a imagem e o texto (padrão é linha) */
+  display: flex;
+  flex-direction: center;
+}
+
+/* Imagem de destaque do ponto turístico */
+.ponto-card img {
+  /* CUIDADO: Esta largura fixa (645px) pode quebrar o layout em telas menores */
+  /* que 645px, pois o card pai é 100% (flexível). */
+  /* Seria melhor usar "width: 100%; object-fit: cover;" */
+  width: 645px;
+  height: 400px; /* Altura da imagem de destaque */
+  border-radius: 15px;
+}
+
+/* Bloco de informações (texto) do ponto turístico */
+.ponto-card-info {
+  /* Espaçamento interno para o texto não colar nas bordas */
+  padding: 25px;
+  
+  /* Alinha o texto à esquerda (padrão, mas garante) */
+  text-align: left;
+}
+
+/* Título (H2) dentro do card */
+.ponto-card-info h2 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  color: #333;
+  font-weight: bold;
+  /* Sombra de texto sutil para legibilidade */
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.4);
+}
+
+/* Parágrafo de descrição dentro do card */
+.ponto-card-info p {
+  color: #222; /* Cor do texto de descrição */
+  
+  /* Espaçamento entre linhas (melhora a leitura) */
+  line-height: 1.6;
+  
+  font-weight: 500; /* Peso da fonte */
+}
+
+/* --- Estilos da Seção de Ações (Botões) --- */
+.acoes-container {
+  /* Usa flexbox para alinhar os botões */
+  display: flex;
+  
+  /* Centraliza os botões horizontalmente */
+  justify-content: center;
+  
+  /* Centraliza os botões verticalmente (se quebrar a linha) */
+  align-items: center;
+  
+  /* Permite que os botões quebrem para a linha de baixo */
+  flex-wrap: wrap;
+  
+  /* Espaço de 20px entre os botões */
+  gap: 200px;
+  
+  margin-top: 40px;
+  margin-bottom: 20px; /* Espaço no final */
+}
+
+/* Link para tirar sublinhado (usado no botão Galeria) */
+.tirar-linha {
+  text-decoration: none; /* Remove o sublinhado */
+}
+
+/* Botão padrão (usado no Galeria) */
+.btn {
+  /* Necessário para o posicionamento do pseudo-elemento ::after */
+  position: relative;
+  
+  font-size: 17px;
+  text-transform: uppercase; /* Texto em maiúsculas */
+  text-decoration: none; /* Remove sublinhado */
+  
+  /* Espaçamento interno (1em = 17px, 2.5em = 42.5px) */
+  padding: 1em 2.5em;
+  
+  display: inline-block; /* Se comporta como bloco, mas flui com o texto */
+  cursor: pointer;
+  
+  /* Borda super arredondada (formato de pílula) */
+  border-radius: 6em;
+  
+  /* Animação suave para o :hover */
+  transition: all 0.2s;
+  
+  border: none; /* Sem borda */
+  font-family: inherit; /* Usa a mesma fonte do 'body' */
+  font-weight: 500;
+  color: black;
+  background-color: #a1a1a14f; /* Fundo cinza semi-transparente */
+}
+
+/* Efeito do botão ao passar o mouse */
+.btn:hover {
+  /* Move o botão 3px para cima */
+  transform: translateY(-3px);
+  
+  /* Adiciona uma sombra de "elevação" */
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Efeito do botão ao ser clicado */
+.btn:active {
+  /* Move o botão 1px para cima (menos que o hover) */
+  transform: translateY(-1px);
+  
+  /* Reduz a sombra (dando a impressão de "pressionar") */
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Pseudo-elemento (círculo de animação) */
+.btn::after {
+  content: ""; /* Necessário para criar o pseudo-elemento */
+  display: inline-block;
+  height: 100%;
+  width: 100%;
+  border-radius: 100px; /* Redondo */
+  
+  /* Posiciona o ::after exatamente sobre o botão */
+  position: absolute;
+  top: 0;
+  left: 0;
+  
+  /* Coloca o ::after *atrás* do texto do botão */
+  z-index: -1;
+  
+  /* Prepara a animação de transição */
+  transition: all 0.4s;
+}
+
+/* O fundo do pseudo-elemento ::after (o que vai expandir) */
+.btn::after {
+  background-color: #ffffff;
+}
+
+/* Animação do ::after ao passar o mouse no botão */
+.btn:hover::after {
+  /* Expande o círculo (1.4x na largura, 1.6x na altura) */
+  transform: scaleX(1.4) scaleY(1.6);
+  
+  /* Faz o círculo desaparecer */
+  opacity: 0;
+}
+
+/* --- Estilo para o link de curiosidade --- */
+/* (Este bloco é IDÊNTICO ao .btn, o que é uma boa prática) */
+/* (Se quisesse que fossem diferentes, poderia mudar aqui) */
+.link-curiosidade {
+  position: relative;
+  font-size: 17px;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 1em 2.5em;
+  display: inline-block;
+  cursor: pointer;
+  border-radius: 6em;
+  transition: all 0.2s;
+  border: none;
+  font-family: inherit;
+  font-weight: 500;
+  color: black;
+  background-color: #a1a1a14f;
+}
+
+.link-curiosidade:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.link-curiosidade:active {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+.link-curiosidade:after {
+  content: "";
+  display: inline-block;
+  height: 100%;
+  width: 100%;
+  border-radius: 100px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  transition: all 0.4s;
+}
+
+.link-curiosidade:after {
+  background-color: #ffffff;
+}
+
+.link-curiosidade:hover::after {
+  transform: scaleX(1.4) scaleY(1.6);
+  opacity: 0;
+}
+
+/* --- Estilos da Página de Galeria --- */
+
+.gallery-container {
+  /* Define o contêiner como um CSS Grid */
+  display: grid;
+  
+  /* Esta é a mágica da galeria responsiva: */
+  /* 'repeat': Cria colunas repetidas */
+  /* 'auto-fit': Encaixa o máximo de colunas que puder na largura da tela */
+  /* 'minmax(250px, 1fr)': Cada coluna terá NO MÍNIMO 250px, mas pode */
+  /* crescer (1fr) para preencher o espaço disponível igualmente. */
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  
+  /* Espaço de 15px entre as fotos (horizontal e vertical) */
+  gap: 15px;
+  margin-top: 30px;
+  width: 100%;
+}
+
+/* Estilo de cada item (imagem) da galeria */
+.gallery-item img {
+  /* A imagem ocupa 100% da largura da célula do grid */
+  width: 100%;
+  
+  /* Altura fixa para as imagens da galeria */
+  height: 200px;
+  
+  /* Garante que a imagem cubra os 200px de altura sem distorcer */
+  object-fit: cover;
+  
+  border-radius: 10px; /* Bordas arredondadas */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); /* Sombra */
+  
+  /* Animação suave para o :hover */
+  transition: all 0.3s ease;
+}
+
+/* Efeito de hover na imagem da galeria */
+.gallery-item img:hover {
+  /* Efeito de zoom */
+  transform: scale(1.20);
+  
+  /* Sombra mais forte */
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+/* --- Estilos do Lightbox (Modal da Galeria) --- */
+
+/* O fundo escuro (modal) */
+.lightbox-modal {
+  display: none; /* Escondido por padrão */
+  position: fixed; /* Fica fixo na tela, mesmo com rolagem */
+  z-index: 1000; /* Fica na frente de tudo */
+  padding-top: 60px; /* Espaço no topo */
+  left: 0;
+  top: 0;
+  width: 100%; /* Tela inteira */
+  height: 100%; /* Tela inteira */
+  overflow: auto; /* Permite rolar se a imagem for muito grande */
+  background-color: rgba(0, 0, 0, 0.9); /* Fundo preto semi-transparente */
+}
+
+/* A imagem dentro do modal */
+.lightbox-content {
+  margin: auto;
+  display: block;
+  width: 80%; /* A imagem ocupa 80% da largura da tela */
+  max-width: 700px; /* Mas no máximo 700px */
+  /* Animação de zoom */
+  animation-name: zoom;
+  animation-duration: 0.6s;
+}
+
+/* Animação de zoom (keyframes) */
+@keyframes zoom {
+  from {transform: scale(0.1)}
+  to {transform: scale(1)}
+}
+
+/* O botão de fechar (X) */
+.lightbox-close {
+  position: absolute;
+  top: 15px;
+  right: 35px;
+  color: #f1f1f1;
+  font-size: 40px;
+  font-weight: bold;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.lightbox-close:hover,
+.lightbox-close:focus {
+  color: #bbb;
+  text-decoration: none;
+}
+
+/* --- Modificando seu estilo de galeria --- */
+/* (Vamos apenas adicionar 'cursor: pointer' ao que você já tinha) */
+.gallery-item img {
+  width: 100%; 
+  height: 200px; 
+  object-fit: cover; 
+  border-radius: 10px; 
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); 
+  transition: all 0.3s ease;
+  cursor: pointer; /* ADICIONADO: Muda o mouse para uma "mãozinha" */
+}
+
+/* Você já tem este estilo, só para confirmar */
+.gallery-item img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+/* --- CÓDIGOS DO LOADER (COLOCAR NO FINAL DO SEU STYLE.CSS) --- */
+
+/* 1. Contêiner que Cobre Toda a Tela */
+#loader-container {
+  position: fixed; /* Essencial para cobrir tudo */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #f7f7f7; 
+  display: flex; 
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999; /* Essencial para ficar ACIMA de todo o conteúdo */
+  transition: opacity 0.5s ease-out, visibility 0.5s ease-out; /* Transição suave */
+}
+
+/* 2. Estilo e Animação da Pizza */
+.loader-pizza {
+  width: 80px; 
+  height: 80px;
+  margin-bottom: 20px;
+  animation: spin 2s linear infinite; /* Animação de giro */
+}
+
+/* 3. Animação Keyframe */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 4. Classe para Esconder */
+.hidden {
+  opacity: 0 !important; /* Força a opacidade a zero */
+  visibility: hidden !important; /* Esconde para que não bloqueie cliques */
+}
+/* 
+--- ESTILOS PARA AS RECEITAS (comidas.html) --- */
+
+/* Estilo do botão de Receita */
+
+/* Estilo do conteúdo da Receita (Inicialmente oculto) */
+.receita-content {
+  /* Altura zero e margem zero para esconder */
+  max-height: 0;
+  overflow: hidden; 
+  transition: max-height 0.5s ease-in-out, padding 0.5s ease-in-out; 
+  padding: 0 15px; /* Padding vertical zero para esconder */
+  margin-top: 15px;
+  background-color: #f9f9f938;
+  border-radius: 5px;
+}
+
+/* Classe para MOSTRAR o conteúdo */
+.receita-content.active {
+  /* Define uma altura grande o suficiente para exibir o conteúdo */
+  max-height: 500px; /* Deve ser maior que a altura total do conteúdo */
+  padding: 15px; /* Adiciona o padding para exibição */
+  border: 1px solid #ffffff6c;
+}
+
+.receita-content h3 {
+  color: #000000; /* Verde */
+  margin-top: 0;
+}
+.rodape {
+  text-align: center;
+}

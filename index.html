@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css/style.css">
+    <script src="script/script.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playwrite+HU:wght@100..400&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" sizes="16x16" href="Imagens/bandeira 16x16.png">
+    <title>Guia de Roma</title>
+</head>
+<div id="loader-container">
+    <img src="Imagens/pizza2.png" alt="Carregando Pizza" class="loader-pizza"> 
+    <p>Carregando Guia de Roma...</p>
+</div>
+<body>
+    <header class="guia-header">
+        <h1 id="titulo"><span class="verde">Guia</span> <span class="branco">turístico</span> <span class="vermelho">de Roma</span></h1>
+        <h3><span class="verde">Descubra</span> <span class="branco">o melhor</span> <span class="vermelho">de Roma</span></h3>
+
+        <section class="coliseu">
+            <div class="carrosel-wrapper">
+                <div class="carrosel-slides">
+                    <img src="Imagens/Coliseu-3.jpg" alt="Foto-1">
+                    <img src="Imagens/Bucatini all_Amatriciana(1).webp" alt="Foto-2">
+                    <img src="Imagens/Cacio e Pepe.jpg" alt="Foto-3">
+                    <img src="Imagens/Coliseu-1.jpg" alt="Foto-4">
+                    <img src="Imagens/Coliseu-2.jpg" alt="Foto-5">
+                    <img src="Imagens/ferragosto 645x400.png" alt="Foto-6">
+                    <img src="Imagens/Festa della Repubblica.jpg" alt="Foto-7">
+                    <img src="Imagens/Fontana di Trevi 645x400.png" alt="Foto-8">
+                    <img src="Imagens/Natale di Roma (Aniversário de Roma) 645x400.png" alt="Foto-10">
+                    <img src="Imagens/Panteão 645x400.png" alt="Foto-12">
+                    <img src="Imagens/Pôr do sol no Giardino degli Aranci.jpg" alt="Foto-13">
+                    <img src="Imagens/ravioli.webp" alt="Foto-14">
+                    <img src="Imagens/Spaghetti alla Carbonara.webp" alt="Foto-15">
+                    <img src="Imagens/Vista da Basílica de São Pedro.webp" alt="Foto-16">
+                    <img src="Imagens/Vista lateral do Coliseu.jpg" alt="Foto-17">
+
+                </div>
+                <button class="carousel-btn prev-btn">❮</button>
+                <button class="carousel-btn next-btn">❯</button>
+                
+                <div class="carousel-dots"></div> 
+            </div>
+        </section>
+        
+        <section class="categoria-container">
+            <a href="pontos.html" class="card-categoria">
+                <h3 class="link">Pontos Turísticos</h3>
+                <img src="Imagens/Coliseu-2.jpg" alt="Pontos Turísticos" width="152px" height="152px">
+                <p class="link">Clique → Ver mais</p>
+            </a>
+
+            <a href="comidas.html" class="card-categoria">
+                <h3>Comidas Típicas</h3>
+                <img src="Imagens/ravioli.webp" alt="ravioli" width="152px" height="152px">
+                <p class="link">Clique → Ver mais</p>
+            </a>
+
+            <a href="eventos.html" class="card-categoria">
+                <h3>Eventos</h3>
+                <img src="Imagens/Festa della Repubblica.jpg" alt="Eventos em Roma" height="152px">
+                <p class="link">Clique → Ver mais</p>
+            </a>
+        </section>
+
+        <section class="acoes-container">
+    <div class="bloco-acao-galeria">
+        <a href="galeria.html" class="link-curiosidade">
+            <span class="preto">GALERIA</span>
+        </a>
+    </div>
+    <div class="bloco-acao-curiosidade">
+        <a href="#" id="btn-curiosidade" class="link-curiosidade">
+            <span class="preto">GERAR CURIOSIDADE ALEATÓRIA</span> 
+        </a>
+    </div>
+</section>
+
+<div id="container-curiosidade" class="ponto-card" style="display: none; margin-top: 30px;">
+    <div class="ponto-card-info">
+        <h2 class="verde">Você Sabia?</h2>
+        <p id="texto-curiosidade" style="font-weight: 500; color: #333;">(Aqui vai a curiosidade)</p>
+    </div>
+</div>
+    </header>
+   <p class="rodape"><span class="verde">&copy; Feito</span><span class="branco"> por Ygor</span><span class="vermelho"> Eduardo </span></p> 
+</body>
+</html>

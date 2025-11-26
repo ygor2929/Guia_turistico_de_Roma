@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet" href="style.css/style.css">
+    <script src="script/script.js" defer></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playwrite+HU:wght@100..400&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" sizes="16x16" href="Imagens/bandeira 16x16.png">
+    
+    <title>Pontos Turísticos de Roma</title>
+</head>
+<body>
+    <header class="guia-header">
+
+        <h1><span class="verde">Pontos</span> <span class="branco">Turísticos</span> <span class="vermelho">Imperdíveis</span></h1>
+
+        <section class="container-pontos">
+
+            <article class="ponto-card">
+                <div class="ponto-card-info">
+                    <h2>O Coliseu</h2>
+                    <img src="Imagens/Coliseu-3.jpg" alt="Coliseu" width="645px">
+                    <p>O maior anfiteatro do mundo e um ícone de Roma. Construído por volta de 70-80 d.C., era o palco de lutas de gladiadores, caças de animais e espetáculos públicos. É um símbolo impressionante do poder e da engenharia da Roma Antiga.</p>
+                    
+                    <button class="btn-toggle-curiosidade link-curiosidade" style="margin-top: 20px;">
+                        <span class="preto">CURIOSIDADE DO COLISEU</span>
+                    </button>
+
+                    <div class="curiosidade-content ponto-card-info" style="display: none; margin-top: 15px; border: 1px solid rgba(255,255,255,0.3); border-radius: 10px; background-color: rgba(255,255,255,0.1);">
+                        <h3 class="verde" style="margin-top: 10px;">Você Sabia?</h3>
+                        <p class="curiosidade-texto" style="font-weight: 500; color: #333;">O nome original do Coliseu era Anfiteatro Flaviano. Ele possuía um sistema de elevadores e túneis (o hipogeu) para trazer animais selvagens e gladiadores à arena.</p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="ponto-card">
+                <div class="ponto-card-info">
+                    <h2>Fontana di Trevi</h2>
+                    <img src="Imagens/Fontana di Trevi 645x400.png" alt="Fontana di Trevi" width="645px" height="400px">
+                    <p>A maior e mais famosa fonte barroca da Itália. A lenda diz que se você jogar uma moeda de costas sobre o ombro esquerdo na fonte, você garantirá seu retorno a Roma. É uma obra de arte espetacular que domina a pequena praça onde se encontra.</p>
+                    
+                    <button class="btn-toggle-curiosidade link-curiosidade" style="margin-top: 20px;">
+                        <span class="preto">CURIOSIDADE DA FONTANA DI TREVI</span>
+                    </button>
+
+                    <div class="curiosidade-content ponto-card-info" style="display: none; margin-top: 15px; border: 1px solid rgba(255,255,255,0.3); border-radius: 10px; background-color: rgba(255,255,255,0.1);">
+                        <h3 class="verde" style="margin-top: 10px;">Você Sabia?</h3>
+                        <p class="curiosidade-texto" style="font-weight: 500; color: #333;">Cerca de 3.000 euros são jogados na Fontana di Trevi todos os dias. O dinheiro é coletado regularmente e doado para a Cáritas (caridade).</p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="ponto-card"> 
+                <div class="ponto-card-info">
+                    <h2>Panteão</h2>
+                    <img src="Imagens/Panteão 645x400.png" alt="Panteão" width="645px" height="400px">
+                    <p>Originalmente um templo dedicado a todos os deuses, hoje é uma igreja. Sua característica mais famosa é o "óculo", uma abertura circular no topo da cúpula que ilumina o interior. É uma das estruturas romanas mais bem preservadas.</p>
+                    
+                    <button class="btn-toggle-curiosidade link-curiosidade" style="margin-top: 20px;">
+                        <span class="preto">CURIOSIDADE DO PANTEÃO</span>
+                    </button>
+
+                    <div class="curiosidade-content ponto-card-info" style="display: none; margin-top: 15px; border: 1px solid rgba(255,255,255,0.3); border-radius: 10px; background-color: rgba(255,255,255,0.1);">
+                        <h3 class="verde" style="margin-top: 10px;">Você Sabia?</h3>
+                        <p class="curiosidade-texto" style="font-weight: 500; color: #333;">A cúpula do Panteão é feita de concreto e foi a maior cúpula não suportada do mundo por mais de 1.300 anos. O óculo central é sua única fonte de luz.</p>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <a href="index.html" class="link-curiosidade" style="margin: 20px auto; text-decoration: none; display: block; width: fit-content; text-align: center;">❮ Voltar para o Início</a>
+
+    </header>
+
+    <script src="script/pontos.js" defer></script> 
+</body>
+</html>
